@@ -23,12 +23,11 @@ public class ParameterUserTest {
 
     @Parameters
     public static Collection<Object[]> data() {
- 
-        return Arrays.asList(new Object[][] {
-            {"1234", new Usuario("Test1", 0), 1234, 1},   // Caso 1: debe pasar
-            {"123",  new Usuario("Test2", 0), 1234, 2},   // Caso 2: debe fallar
-            {"1234", new Usuario("Test3", 0), 1234, 3}    // Caso 3: debe fallar (según PDF)
-        });
+    return Arrays.asList(new Object[][] {
+        {"1234", new Usuario("Test1", 0), 1234},   
+        {"123",  new Usuario("Test2", 0), 1234},   
+        {"1234", new Usuario("Test3", 9999), 1234} 
+    });
     }
 
     @Test

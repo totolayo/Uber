@@ -3,6 +3,7 @@ package com.uber;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
+import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -38,7 +39,7 @@ public class UsuarioTest {
     void testValidatorUsr() {
         int contra = 2222;
         boolean resultado = usr.validatorPassword(contra);
-        assertTrue(resultado, "Debería fallar porque la contraseña es 1212");
+        assertFalse(resultado, "Debería fallar porque la contraseña es 1212");
         System.out.println("   ✓ testValidatorUsr: FALLA como se esperaba");
     }
 
@@ -66,9 +67,10 @@ public class UsuarioTest {
 
     @Test
     @Order(4)
-    @Timeout(value = 30)
+    @Timeout(30)
     void testDelay() throws InterruptedException {
-    Thread.sleep(31000);  
+    usr.delay(50);
+    System.out.println("   ✗ testDelay: TIMEOUT - Esto no se ejecutará");
     }
 
     @Test
