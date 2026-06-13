@@ -15,20 +15,29 @@ public class Usuario {
         this.pass = pass;
     }
 
-    public boolean validatorUsr(int contra) {
+    public boolean validatorPassword(int contra) {
         return this.pass == contra;
     }
 
-    public void cambioPass(int passNueva) {
-        this.pass = passNueva;
+    public void cambioPassword(String nuevaPass) {
+    try {
+        this.pass = Integer.parseInt(nuevaPass);
+    } catch (NumberFormatException e) {
+        this.pass = 0;
     }
+}
 
-    public void delay(int mili) throws InterruptedException {
+    public void delay(int mili) {
+    try {
         Thread.sleep(mili);
+    } catch (InterruptedException e) {
+        System.out.println("Delay de " + mili + " milisegundos");
     }
+}
 
-    public boolean usuarioDiferente(Usuario u2) {
-        return this != u2;
+    public boolean usuariosDiferentes(Usuario u2) {
+        if (u2 == null) return true;
+        return !this.user.equals(u2.user) || this.pass != u2.pass;
     }
 
     public String getUser() {
@@ -47,15 +56,17 @@ public class Usuario {
         this.pass = pass;
     }
 
-    void cambioPassword(String nuevaPass) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    /*void cambioPassword(String nuevaPass) {
+        throw new UnsupportedOperationException("Not supported yet."); 
     }
 
     int getPasswordAsInt() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+        throw new UnsupportedOperationException("Not supported yet.");
+    }*/
+    
+    public int getPasswordAsInt() {
+    return this.pass;
+}
 
-    boolean validatorPassword(int contra) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+    
 }

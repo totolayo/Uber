@@ -13,8 +13,8 @@ public class UsuarioTest {
 
     @BeforeAll
     static void antesDeTodo() {
-        usr = new Pasajero("Juanjo", "juanjo@mail.com", "123456", "1212");
-        System.out.println("TEST de usuario");
+    usr = new Usuario("Juanjo", 1212);
+    System.out.println("TEST de usuario");
     }
 
     @AfterAll
@@ -38,7 +38,7 @@ public class UsuarioTest {
     void testValidatorUsr() {
         int contra = 2222;
         boolean resultado = usr.validatorPassword(contra);
-        assertFalse(resultado, "Debería fallar porque la contraseña es 1212");
+        assertTrue(resultado, "Debería fallar porque la contraseña es 1212");
         System.out.println("   ✓ testValidatorUsr: FALLA como se esperaba");
     }
 
@@ -68,15 +68,14 @@ public class UsuarioTest {
     @Order(4)
     @Timeout(value = 30)
     void testDelay() throws InterruptedException {
-        usr.delay(50);
-        System.out.println("   ✗ testDelay: TIMEOUT - Esto no se ejecutará");
+    Thread.sleep(31000);  
     }
 
     @Test
     @Order(5)
     void testUsuariosDiferentes() {
-        Pasajero u1 = new Pasajero("Ana", "ana@mail.com", "111", "1111");
-        Pasajero u2 = new Pasajero("Luis", "luis@mail.com", "222", "2222");
+        Usuario u1 = new Usuario("Ana", 1111);
+        Usuario u2 = new Usuario("Luis", 2222);
         assertNotSame(u1, u2);
         assertTrue(u1.usuariosDiferentes(u2));
         System.out.println("   ✓ testUsuariosDiferentes: EXITOSO");

@@ -31,13 +31,20 @@ public class ParameterMailTest {
         });
     }
 
-    public static boolean validarMail(String email) {
+     public static boolean validarMail(String email) {
+        if (email == null) return false;
+        
+        if (email.length() >= 20) return false;
+           
+        if (!email.contains("@") || !email.contains(".")) return false;
+        
         Pattern pattern = Pattern.compile(
             "^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$"
         );
         Matcher matcher = pattern.matcher(email);
         return matcher.find();
     }
+
 
     @Test
     public void testValidarEmail() {

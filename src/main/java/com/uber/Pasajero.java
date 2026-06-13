@@ -6,14 +6,12 @@ import java.util.List;
 
 public class Pasajero extends UsrCuenta {
     private List<TarjetaCredito> tarjetasCredito;
+    private List<Viaje> viajes;
 
     public Pasajero(String nombre, String email, String telefono, String password) {
         super(nombre, email, telefono, password);
         this.tarjetasCredito = new ArrayList<>();
-    }
-
-    Pasajero(String juanjo, String juanjomailcom, String string, String string0) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.viajes = new ArrayList<>();
     }
 
     public void agregarTarjeta(TarjetaCredito tarjeta) {
@@ -38,13 +36,19 @@ public class Pasajero extends UsrCuenta {
     public List<TarjetaCredito> getTarjetasCredito() {
         return tarjetasCredito;
     }
+    public List<Viaje> getViajes() {
+    return viajes;
+}
 
     public Viaje solicitarViaje(Coordenada origen, Coordenada destino, 
                                  LocalDateTime fechaHoraPartida, 
                                  String nombreAcompanante,
                                  TarjetaCredito metodoPago) {
-        Viaje viaje = new Viaje(this, origen, destino, fechaHoraPartida, metodoPago);
+        Viaje viaje = new Viaje(this, origen, destino, fechaHoraPartida, nombreAcompanante, metodoPago);
         System.out.println("Viaje solicitado por: " + getNombre());
+        viajes.add(viaje);
         return viaje;
     }
+    
+    
 }

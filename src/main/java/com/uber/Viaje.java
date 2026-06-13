@@ -19,15 +19,17 @@ public class Viaje {
     private Pasajero pasajero;
     private Conductor conductor;
     private TarjetaCredito metodoPago;
+    private String nombreAcompanante;
 
     public Viaje(Pasajero pasajero, Coordenada origen, Coordenada destino,
-                 LocalDateTime fechaHoraPartida, TarjetaCredito metodoPago) {
+             LocalDateTime fechaHoraPartida, String nombreAcompanante, TarjetaCredito metodoPago) {
         this.codViaje = contador++;
         this.estado = EstadoViaje.PENDIENTE;
         this.puntoAOrigen = origen;
         this.puntoBDestino = destino;
         this.fechaHoraPartida = fechaHoraPartida;
         this.pasajero = pasajero;
+        this.nombreAcompanante = nombreAcompanante;
         this.metodoPago = metodoPago;
         this.distanciaKm = origen.distanciaA(destino);
         this.duracionEstimada = (int)(distanciaKm * 2); // 2 min por km aprox
@@ -106,6 +108,10 @@ public class Viaje {
     public Pasajero getPasajero() { 
         return pasajero; 
     }
+    
+    public String getNombreAcompanante() {
+    return nombreAcompanante;
+}
     
     public int getCodViaje() { 
         return codViaje; 

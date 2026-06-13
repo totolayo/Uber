@@ -15,19 +15,19 @@ public class ParameterUserTest {
     private Usuario usuario;
     private int valorEsperado;
 
-    public ParameterUserTest(String nuevaPass, UsrCuenta usuario, int valorEsperado) {
-        this.nuevaPass = nuevaPass;
-        this.usuario = usuario;
-        this.valorEsperado = valorEsperado;
-    }
+    public ParameterUserTest(String nuevaPass, Usuario usuario, int valorEsperado) {
+    this.nuevaPass = nuevaPass;
+    this.usuario = usuario;
+    this.valorEsperado = valorEsperado;
+}
 
     @Parameters
     public static Collection<Object[]> data() {
-        Usuario usr = new Usuario("Test", 0);
+ 
         return Arrays.asList(new Object[][] {
-            {"1234", usr, 1234},   // Caso 1: Debe pasar
-            {"123", usr, 1234},    // Caso 2: Debe fallar
-            {"1234", usr, 1234}    // Caso 3: Debe pasar
+            {"1234", new Usuario("Test1", 0), 1234, 1},   // Caso 1: debe pasar
+            {"123",  new Usuario("Test2", 0), 1234, 2},   // Caso 2: debe fallar
+            {"1234", new Usuario("Test3", 0), 1234, 3}    // Caso 3: debe fallar (según PDF)
         });
     }
 
