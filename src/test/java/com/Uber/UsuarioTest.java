@@ -1,13 +1,14 @@
 package com.uber;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class UsuarioTest {
     
-    private static UsrCuenta usr;
+    private static Usuario usr;
     private static int testCounter = 1;
 
     @BeforeAll

@@ -12,7 +12,7 @@ import static org.junit.Assert.assertEquals;
 public class ParameterUserTest {
     
     private String nuevaPass;
-    private UsrCuenta usuario;
+    private Usuario usuario;
     private int valorEsperado;
 
     public ParameterUserTest(String nuevaPass, UsrCuenta usuario, int valorEsperado) {
@@ -23,7 +23,7 @@ public class ParameterUserTest {
 
     @Parameters
     public static Collection<Object[]> data() {
-        UsrCuenta usr = new Pasajero("Test", "test@mail.com", "123", "0");
+        Usuario usr = new Usuario("Test", 0);
         return Arrays.asList(new Object[][] {
             {"1234", usr, 1234},   // Caso 1: Debe pasar
             {"123", usr, 1234},    // Caso 2: Debe fallar

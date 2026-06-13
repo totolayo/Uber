@@ -1,7 +1,6 @@
 package com.uber;
 
 import java.time.LocalDateTime;
-import java.time.Duration;
 
 public class Viaje {
     private static int contador = 1;
@@ -46,7 +45,7 @@ public class Viaje {
     private double calcularCargoDemanda(int hora) {
         if (hora >= 7 && hora < 13) return 900;
         if (hora >= 13 && hora < 19) return 1300;
-        if (hora >= 19 && hora < 1) return 700;
+        if (hora >= 19 || hora < 1) return 700;
         if (hora >= 1 && hora < 7) return 1250;
         return 0;
     }

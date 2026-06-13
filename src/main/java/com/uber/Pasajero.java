@@ -12,6 +12,10 @@ public class Pasajero extends UsrCuenta {
         this.tarjetasCredito = new ArrayList<>();
     }
 
+    Pasajero(String juanjo, String juanjomailcom, String string, String string0) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
     public void agregarTarjeta(TarjetaCredito tarjeta) {
         if (tarjeta.esVigente()) {
             tarjetasCredito.add(tarjeta);
